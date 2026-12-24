@@ -1,0 +1,3 @@
+controller,scenario,maxITFactor,maxITPeak_kW
+baseline,s2_peak_load,1.1125,160.2
+baseline,s5_worst_case,1.075,154.8

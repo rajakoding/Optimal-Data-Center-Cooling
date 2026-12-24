@@ -1,0 +1,27 @@
+# MATLAB / Simulink generated files
+*.asv
+*.m~
+*.autosave
+*.bak
+*.slxc
+slprj/
+codegen/
+rtw/
+*.rtw
+*.mexw64
+*.mexa64
+*.p
+
+# Simulink cache / backup files
+*.slx.r*
+*.mdl.r*
+
+# Temporary outputs
+*.tmp
+results/tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
