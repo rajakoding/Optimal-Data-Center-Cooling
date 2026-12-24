@@ -71,6 +71,7 @@ Buka MATLAB di folder repo, lalu:
 ```matlab
 addpath MATLAB Simulink
 run_project              % cek cepat
+coolingDemo              % demo berurutan, bagus untuk memahami dan untuk video
 run_project("full")      % semua hasil, butuh beberapa jam
 ```
 
@@ -84,13 +85,46 @@ Untuk melihat model, buka `Simulink/mpcControl.slx`.
 | Termostat | [baseline.md](baseline.md) | `buildBaselineModel.m`, `tuneBaseline.m` |
 | PI dan MPC | [controllers.md](controllers.md) | `buildPIModel.m`, `buildMPCModel.m`, `mpcCost.m`, `mpcConstraints.m`, `estimateDisturbance.m` |
 | Hasil | [evaluation.md](evaluation.md) | `compareControllers.m`, `performanceEnvelope.m`, `sensitivityAnalysis.m` |
+| Deteksi kerusakan | [fault-detection.md](fault-detection.md) | `healthIndicators.m`, `detectFaults.m`, `faultStudy.m` |
 | Sumber angka | [literature.md](literature.md) | |
 | Aturan lomba | [requirements.md](requirements.md) | |
 
 ## 6. Hasil utama
 
-<!-- RESULTS -->
-_Sedang dihitung ulang._
+Total lima skenario (lima hari simulasi):
+
+| Controller | Listrik pendinginan | Total CO₂ | Chiller nyala | Menit melanggar |
+|---|---|---|---|---|
+| Termostat | 1878 kWh | 11.550 kg | 212 kali | 0 |
+| PI | 1353 kWh (−28 %) | 11.203 kg (−3,0 %) | 75 kali | 0 |
+| MPC | 1221 kWh (−35 %) | 11.119 kg (−3,7 %) | 32 kali | 0 |
+
+Cara membacanya:
+
+- Sebagian besar penghematan (28 dari 35) sudah didapat hanya dengan kontrol
+  yang halus (PI). MPC menambah sedikit lagi.
+- Total CO₂ turun jauh lebih kecil karena server sendiri yang memakai sebagian
+  besar listrik.
+- Prakiraan beban dan cuaca hampir tidak berpengaruh di sistem ini.
+
+Batas kapasitas (juri kemungkinan menanyakannya): dengan peralatan pendingin
+yang sama, MPC sanggup menanggung beban IT sekitar 40 % lebih besar daripada
+termostat pada hari puncak biasa (225 vs 160 kW) dan 21 % pada kasus terburuk
+(187 vs 155 kW). PI hampir sama dengan MPC: di ujungnya yang membatasi adalah
+chiller yang sudah mentok, bukan kepintaran controller. Tabelnya ada di
+[evaluation.md](evaluation.md).
+
+## 6b. Deteksi kerusakan komponen
+
+Controller yang bagus menutupi kerusakan: dry cooler kotor, tetapi suhu tetap
+normal karena kipas dan chiller bekerja lebih keras. Detektor membandingkan
+tiap komponen dengan perilaku sehatnya, misalnya "panas yang dibuang dry cooler
+per derajat selisih suhu". Kalau menyimpang lewat ambang, muncul alarm.
+
+Di simulasi, 40 dari 40 kasus rusak terdeteksi dan tidak ada alarm palsu pada
+3 hari sehat. **Jangan dibesar-besarkan**: detektor memakai rumus yang sama
+dengan simulasinya, jadi di dunia nyata hasilnya pasti lebih buruk. Ini deteksi,
+bukan prediksi kapan rusak. Baca [fault-detection.md](fault-detection.md).
 
 ## 7. Pertanyaan yang mungkin ditanya juri
 
@@ -110,8 +144,9 @@ dan bisa berjalan dekat batas suhu dengan aman. Termostat tidak tahu biayanya.
 Di sistem kita hampir tidak ada. Jangan mengklaim sebaliknya.
 
 **Kenapa pakai MPC kalau PI sudah cukup bagus?**
-Jawab jujur dengan angka di bagian 6: PI jauh lebih sederhana dan tahan salah
-model; MPC lebih hemat tetapi lebih rumit.
+Jawab jujur dengan angka di bagian 6: PI jauh lebih sederhana dan sudah dapat
+sebagian besar penghematan; MPC lebih hemat sekitar 10 % dari PI dan chiller-nya
+lebih jarang nyala-mati, tetapi lebih rumit.
 
 **Bagian mana yang dibuat AI?**
 Sebagian besar kode dan dokumen ditulis Claude Code. Tim wajib memeriksa dan
@@ -139,7 +174,8 @@ dengan nama kalian dan apa yang dicek. Jangan diisi kalau belum dicek.
 ## 9. Yang harus dikerjakan manusia
 
 - [ ] Pastikan semua anggota memenuhi syarat dan daftar di halaman lomba
-- [ ] Review isi repo dan isi `genai-log.md`
+- [ ] Kerjakan daftar cek "Team review" di [genai-log.md](genai-log.md), lalu ganti
+      "Pending" dengan nama dan tanggal (hanya yang benar-benar sudah dicek)
 - [ ] Baca teks lengkap referensi 9–11 di [literature.md](literature.md)
 - [ ] Rekam video memakai [video-script.md](video-script.md)
 - [ ] Hapus file ini, lalu push ke repo utama

@@ -11,7 +11,7 @@ again before submitting.
 | Register and submit | Forms on the [competition page](https://www.mathworks.com/academia/students/competitions/student-challenge/global-student-challenge.html) | Forms on the [project page](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Optimal%20Data%20Center%20Cooling) |
 | Deadline | **5 March 2027** (registration and submission) | 4 months after registration, extension on request |
 | Video required | Yes | No |
-| Prizes | Regional $2,000 / $1,500 / $500 and certificates | Certificate, recommendation, T-shirt, some $200 |
+| Prizes | $2,000 first, $1,500 second, $500 regional, and certificates | Certificate, recommendation, T-shirt, some $200 |
 
 The competition page says that the project page forms are **not** part of the
 competition. Ask MathWorks before entering both.
@@ -34,10 +34,10 @@ competition. Ask MathWorks before entering both.
 
 | Criterion | Points | Where to look in this repository |
 |---|---|---|
-| Depth of solution | 20 | Plant, three controllers, evaluation, sensitivity |
+| Depth of solution | 20 | Plant, three controllers, evaluation, sensitivity, fault detection |
 | Use of generative AI | 20 | [genai-log.md](genai-log.md). The team still has to review it |
 | Real-world relevance | 15 | Sourced parameters in [literature.md](literature.md) |
-| Novelty | 15 | Weakest point so far, see [next-steps.md](next-steps.md) |
+| Novelty | 15 | [Fault detection](fault-detection.md) while a controller hides the fault. Still a likely weak point, see [next-steps.md](next-steps.md) |
 | Code, model and documentation quality | 15 | Entry point, tests, documents |
 | Video | 15 | Not made yet |
 
@@ -60,8 +60,12 @@ The "evidence" column is our reading, not an official rule.
 | R9 | Does the performance envelope grow | [evaluation.md](evaluation.md) | Answered |
 | R10 | Difference in carbon footprint | [evaluation.md](evaluation.md) | Answered |
 
-Optional extensions named by the brief, not done: predicting component failures,
-optimal placement of critical loads.
+Optional extensions named by the brief:
+
+- Predicting component failures: **partly**. Faults are detected and located in
+  simulation ([fault-detection.md](fault-detection.md)); the time of a failure is
+  not predicted.
+- Optimal placement of critical loads: not done.
 
 ## Repository requirements (Project Hub guide, also good for the competition)
 

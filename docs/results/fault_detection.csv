@@ -1,0 +1,10 @@
+case,runs,detected,runsWithOtherAlarm,medianAlarmTime_h,minutesOutsideLimits
+healthy,3,0,0,NaN,0
+dry cooler UA -15 %,5,5,0,2,0
+dry cooler UA -30 %,5,5,0,0.983333333333333,4
+pump speed -8 %,5,5,2,0.983333333333333,0
+pump speed -15 %,5,5,1,0.983333333333333,16
+chiller efficiency -10 %,5,5,0,2.26666666666667,0
+chiller efficiency -20 %,5,5,0,2.26666666666667,0
+server contact resistance +8 %,5,5,0,1.13333333333333,22
+server contact resistance +15 %,5,5,0,1.13333333333333,482

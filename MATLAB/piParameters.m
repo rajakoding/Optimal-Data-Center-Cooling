@@ -10,5 +10,6 @@ piSettings.serverSetpoint = 74.5;  % degC server temperature (tuned)
 piSettings.Kp = 0.3;               % command per K (tuned)
 piSettings.Ti = 1500;              % s, integral time (tuned)
 piSettings.pumpSpeed = 1;          % constant pump command (tuned)
-piSettings.fanMax = 1;             % fan command before the chiller joins (tuned)
+piSettings.fanMax = 0.6;           % fan command before the chiller joins (tuned)
+piSettings.minSupply = 25.5;       % degC, override that stops overcooling [A]
 end

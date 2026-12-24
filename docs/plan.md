@@ -92,5 +92,5 @@ Every member must be able to explain the whole solution, including AI-assisted p
 ## Ideas for novelty (optional, only if M4 is on time)
 
 - Pre-cool the coolant loop when outside air is cool or grid carbon intensity is low
-- Predict component failures under each controller
+- Predict component failures under each controller (detection done, prediction open)
 - Optimal placement of critical loads

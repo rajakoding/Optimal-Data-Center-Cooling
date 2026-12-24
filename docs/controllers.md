@@ -1,9 +1,5 @@
 # Continuous and Predictive Controllers
 
-> ⚠️ **Results are being recalculated. Do not quote the numbers below.** They were
-> produced before two changes: the chiller efficiency was corrected (0.30 to 0.52
-> of the Carnot COP) and the MPC gained a correction for model error.
-
 The thermostatic baseline is described in [baseline.md](baseline.md). Results of
 all controllers are in [evaluation.md](evaluation.md).
 
@@ -16,9 +12,20 @@ temperatures that are one minute old. The pump runs at command 1 in all of them.
 
 ![PI model](../Images/pi_model.png)
 
+Labels in square brackets are Goto and From tags: two labels with the same name
+are one connection. They keep feedback wires from crossing the diagram.
+
 A PI controller acts on whichever is closer to its setpoint: coolant supply or
-server temperature. Its output from 0 to 2 is split, so the fan comes first
-(0 to 1) and the chiller second (1 to 2). Update period 60 s.
+server temperature. Update period 60 s. Its output from 0 to 3 is split:
+
+| Output | Actuator |
+|---|---|
+| 0 to 1 | dry cooler fan, from 0 up to 0.6 |
+| 1 to 2 | chiller, from 0 to 1 |
+| 2 to 3 | rest of the fan, from 0.6 to 1, only when the chiller is at full load |
+
+An override lowers the output when the supply temperature approaches 25.5 °C, so
+that cooling the servers never pushes the coolant under its 25 °C limit.
 
 Purpose: it modulates continuously but knows nothing about the future or the
 plant. Comparing against it separates the gain of smooth modulation from the gain
@@ -33,10 +40,15 @@ Tuned by `MATLAB/tunePI.m` with the same scenarios and ranking as the baseline
 | Server setpoint | 74.5 °C |
 | Gain `Kp` | 0.3 per K |
 | Integral time `Ti` | 1500 s |
+| Fan command before the chiller starts | 0.6 |
 
 Beyond the search grid, a server setpoint of 74.8 °C or `Ti` of 3000 s saved less
-than 0.03 % more carbon and was not adopted. A lower gain or a supply setpoint of
-31.8 °C broke the limits.
+than 0.03 % more carbon and was not adopted. A gain of 0.05, a supply setpoint of
+31.8 °C or a first fan stage of 0.4 broke the limits.
+
+The fan reserve and the supply override were added after tuning, to cope with a
+saturated chiller. They do not change the totals of the tuned setting on the five
+scenarios. The 25.5 °C of the override is an assumption, not a tuned value.
 
 ## Control-oriented model
 
@@ -88,6 +100,9 @@ raises leakage power, so the controller trades one against the other.
 | No forecast | present values held constant |
 | Forecast | planned load with a 5 % error and weather with a 1 K error, corrected by the difference measured now |
 | Perfect | true values (upper bound, not realistic) |
+
+The three give almost the same energy (1221.0, 1221.0 and 1220.7 kWh over the
+five scenarios), so on this plant the preview is not what saves energy.
 
 ### Correcting model error
 

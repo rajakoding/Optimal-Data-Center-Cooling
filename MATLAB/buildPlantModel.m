@@ -319,11 +319,174 @@ set_param(block, 'Name', newName);
 end
 
 function arrangeAll(model)
-%ARRANGEALL Tidy the layout of the top level and every equipment subsystem.
+%ARRANGEALL Tidy every equipment subsystem and lay out the top level.
 for name = {'ServerRack', 'PumpStation', 'DryCooler', 'TrimChiller'}
     Simulink.BlockDiagram.arrangeSystem([model '/' name{1}]);
 end
-Simulink.BlockDiagram.arrangeSystem(model);
+layoutTopLevel(model);
+end
+
+function layoutTopLevel(model)
+%LAYOUTTOPLEVEL Draw the top level as one water loop with straight wires.
+%   Equipment stands in a row from left to right, the water returns underneath,
+%   and each signal ends right next to the block it belongs to.
+
+% The pump outlet goes on the right so that the loop reads left to right.
+set_param([model '/PumpStation/Conn2'], 'Side', 'Right');
+
+connections = removeSignalLines(model);
+for name = ["PumpStation", "ServerRack", "DryCooler", "TrimChiller"]
+    set_param([model '/' char(name)], 'ContentPreviewEnabled', 'off');
+end
+
+% Water loop. Each block is moved so that its inlet meets the previous outlet.
+y = 320;
+place(model, 'PumpStation', 320, [130 120]);
+alignPort(model, 'PumpStation', 'RConn', 1, y);
+chain = {'FlowSensor', 580, [40 40]; 'ServerRack', 800, [130 120]
+    'DryCooler', 1190, [130 120]; 'TrimChiller', 1630, [130 140]
+    'BufferTank', 1930, [100 60]; 'LoopResistance', 2160, [60 40]};
+for k = 1:size(chain, 1)
+    place(model, chain{k, 1}, chain{k, 2}, chain{k, 3});
+    alignPort(model, chain{k, 1}, 'LConn', 1, y);
+    y = portPosition(model, chain{k, 1}, 'RConn', 1);
+    y = y(2);
+end
+
+% Sensors hang below the loop, their converters next to them.
+place(model, 'ReturnSensor', 1010, [40 40]);
+alignPort(model, 'ReturnSensor', 'LConn', 1, 410);
+place(model, 'SupplySensor', 2060, [40 40]);
+alignPort(model, 'SupplySensor', 'LConn', 1, 410);
+converter(model, 'mdot', 'FlowSensor', 'RConn', 2, 60, 55);
+converter(model, 'T_return_K', 'ReturnSensor', 'RConn', 2, 40, 30);
+converter(model, 'T_supply_K', 'SupplySensor', 'RConn', 2, 40, 30);
+for name = ["mdot", "T_return_K", "T_supply_K"]
+    set_param([model '/' char(name)], 'ShowName', 'off');
+end
+
+% Fluid and solver settings next to the pump inlet
+place(model, 'Reservoir', 180, [40 40]);
+alignPort(model, 'Reservoir', 'LConn', 1, 500);
+place(model, 'FluidSettings', 80, [40 40]);
+alignPort(model, 'FluidSettings', 'RConn', 1, 440);
+place(model, 'Solver', 80, [45 32]);
+alignPort(model, 'Solver', 'RConn', 1, 380);
+
+drawSignals(model, connections);
+physical = find_system(model, 'FindAll', 'on', 'SearchDepth', 1, 'Type', 'line', ...
+    'LineType', 'connection');
+Simulink.BlockDiagram.routeLine(physical);
+end
+
+function connections = removeSignalLines(model)
+%REMOVESIGNALLINES Delete the signal wires and remember what they connected.
+connections = struct('source', {}, 'sourcePort', {}, 'target', {}, ...
+    'targetPort', {}, 'name', {});
+blocks = find_system(model, 'SearchDepth', 1, 'Type', 'Block');
+blocks = blocks(~strcmp(blocks, model));
+for k = 1:numel(blocks)
+    lines = get_param(blocks{k}, 'LineHandles');
+    for port = 1:numel(lines.Inport)
+        line = lines.Inport(port);
+        source = get_param(get_param(line, 'SrcPortHandle'), 'PortNumber');
+        connections(end + 1) = struct( ...
+            'source', get_param(get_param(line, 'SrcBlockHandle'), 'Name'), ...
+            'sourcePort', source, 'target', get_param(blocks{k}, 'Name'), ...
+            'targetPort', port, 'name', get_param(line, 'Name')); %#ok<AGROW>
+    end
+end
+signals = find_system(model, 'FindAll', 'on', 'SearchDepth', 1, 'Type', 'line', ...
+    'LineType', 'signal');
+for k = 1:numel(signals)
+    if ishandle(signals(k))
+        delete_line(signals(k));
+    end
+end
+end
+
+function drawSignals(model, connections)
+%DRAWSIGNALS Put inputs and outputs beside their ports and reconnect.
+% Signals that go to two places are passed on by name instead of by a wire.
+shared = ["ambient_degC", "T_supply_K"];
+equipment = ["PumpStation", "ServerRack", "DryCooler", "TrimChiller"];
+for k = 1:numel(connections)
+    c = connections(k);
+    target = string(c.target);
+    source = string(c.source);
+    if startsWith(target, "out_")
+        offset = 70 + 40*ismember(source, shared);   % room for the branch
+        position = portPosition(model, c.source, 'Outport', c.sourcePort);
+        moveTo(model, c.target, position(1) + offset, position(2));
+        handle = add_line(model, sprintf('%s/%d', c.source, c.sourcePort), [c.target '/1']);
+        set_param(handle, 'Name', c.name);
+    end
+end
+for k = 1:numel(connections)
+    c = connections(k);
+    target = string(c.target);
+    source = string(c.source);
+    if ~ismember(target, equipment)
+        continue
+    end
+    position = portPosition(model, c.target, 'Inport', c.targetPort);
+    destination = sprintf('%s/%d', c.target, c.targetPort);
+    if ismember(source, shared)
+        tag = char(regexprep(source, '_K$|_degC$', ''));
+        from = ['From_' tag '_' char(target)];
+        add_block('simulink/Signal Routing/From', [model '/' from], 'GotoTag', tag, ...
+            'ShowName', 'off', 'Position', [position(1)-120 position(2)-9 position(1)-50 position(2)+9]);
+        add_line(model, [from '/1'], destination);
+    elseif strcmp(get_param([model '/' c.source], 'BlockType'), 'Inport')
+        moveTo(model, c.source, position(1) - 110, position(2));
+        add_line(model, sprintf('%s/%d', c.source, c.sourcePort), destination);
+    end
+end
+% The Goto tags of the shared signals
+for name = shared
+    tag = char(regexprep(name, '_K$|_degC$', ''));
+    if name == "ambient_degC"
+        cooler = get_param([model '/DryCooler'], 'Position');
+        moveTo(model, char(name), cooler(1) - 80, cooler(2) - 75);
+    end
+    position = portPosition(model, char(name), 'Outport', 1);
+    goto = ['Goto_' tag];
+    add_block('simulink/Signal Routing/Goto', [model '/' goto], 'GotoTag', tag, ...
+        'ShowName', 'off', 'Position', ...
+        [position(1)+45 position(2)+26 position(1)+115 position(2)+44]);
+    add_line(model, [char(name) '/1'], [goto '/1'], 'autorouting', 'smart');
+end
+end
+
+function place(model, name, left, sizes)
+%PLACE Set the left edge and size of a block.
+set_param([model '/' name], 'Position', [left 200 left + sizes(1) 200 + sizes(2)]);
+end
+
+function position = portPosition(model, name, type, number)
+%PORTPOSITION Coordinates of a port, for example the second 'Outport' or the
+%   first 'LConn' (physical port on the left) of a block.
+ports = get_param([model '/' name], 'PortHandles');
+position = get_param(ports.(type)(number), 'Position');
+end
+
+function alignPort(model, name, type, number, y)
+%ALIGNPORT Move a block up or down so that a port is at height y.
+port = portPosition(model, name, type, number);
+position = get_param([model '/' name], 'Position');
+set_param([model '/' name], 'Position', position + [0 1 0 1]*(y - port(2)));
+end
+
+function converter(model, name, sensor, type, number, dx, dy)
+%CONVERTER Put a signal converter beside the sensor port that feeds it.
+port = portPosition(model, sensor, type, number);
+set_param([model '/' name], 'Position', ...
+    [port(1)+dx port(2)+dy-8 port(1)+dx+20 port(2)+dy+8]);
+end
+
+function moveTo(model, name, x, y)
+%MOVETO Centre an input or output port block on a point.
+set_param([model '/' name], 'Position', [x y-7 x+30 y+7]);
 end
 
 function add(model, name, source, varargin)

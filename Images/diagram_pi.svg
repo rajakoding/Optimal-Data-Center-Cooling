@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="300" viewBox="0 0 1040 300" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>How the PI controller uses its output</title>
+<defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker><marker id="water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1976d2"/></marker></defs>
+<rect width="1040" height="300" rx="10" fill="#ffffff" stroke="#dadce0"/>
+<rect x="30" y="60" width="170" height="56" rx="6" fill="#f1f3f4" stroke="#5f6368" stroke-width="2"/>
+<text x="115.0" y="84.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Supply water</text>
+<text x="115.0" y="102.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">minus 30.5 °C</text>
+<rect x="30" y="160" width="170" height="56" rx="6" fill="#f1f3f4" stroke="#5f6368" stroke-width="2"/>
+<text x="115.0" y="184.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Server</text>
+<text x="115.0" y="202.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">minus 74.5 °C</text>
+<rect x="270" y="110" width="130" height="56" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<text x="335.0" y="134.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Take the</text>
+<text x="335.0" y="152.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">worst error</text>
+<path d="M200,88 L235,88 L235,124 L270,124" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M200,188 L235,188 L235,152 L270,152" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<rect x="470" y="110" width="150" height="56" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<text x="545.0" y="134.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">PI</text>
+<text x="545.0" y="152.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">output 0 to 3</text>
+<path d="M400,138 L470,138" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<rect x="470" y="220" width="150" height="56" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="545.0" y="244.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Override</text>
+<text x="545.0" y="262.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">water near 25.5 °C</text>
+<path d="M545,220 L545,166" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<text x="555" y="198" text-anchor="start" font-size="12" font-weight="normal" fill="#202124">cools less</text>
+<rect x="760" y="24" width="250" height="64" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="885.0" y="52.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">1st: fan</text>
+<text x="885.0" y="70.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">output 0 to 1, up to 60 %</text>
+<rect x="760" y="110" width="250" height="64" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="885.0" y="138.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">2nd: chiller</text>
+<text x="885.0" y="156.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">output 1 to 2, 0 to 100 %</text>
+<rect x="760" y="196" width="250" height="64" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="885.0" y="224.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">3rd: rest of the fan</text>
+<text x="885.0" y="242.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">output 2 to 3, chiller full</text>
+<path d="M620,138 L760,138" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M690,138 L690,56 L760,56" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M690,138 L690,228 L760,228" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<circle cx="690" cy="138" r="4" fill="#37474f"/>
+</svg>

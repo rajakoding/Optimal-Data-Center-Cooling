@@ -1,15 +1,9 @@
 # Open Work and Ideas for the Team
 
-What works today is the plant, four kinds of controller and their comparison.
-These are the places where it can become better. None is done yet.
-
-## First priority: make the MPC safe when its model is wrong
-
-With server thermal resistance 10 % above the model, the MPC spends 1215 of
-2880 minutes outside the limits (PI: none); with a 30 % smaller dry cooler,
-417 minutes. A usual fix is to estimate the difference between measured and
-predicted temperatures and add it to the prediction (offset-free MPC). See
-`evaluation.md`, then rerun `sensitivityAnalysis("mpc_forecast")`.
+What works today: the plant, a thermostat, a PI controller and a predictive
+controller with three kinds of forecast, their comparison, and a detector for
+component faults. These are the places where it can become better. None is done
+yet.
 
 ## Strengthen what we claim
 
@@ -28,13 +22,21 @@ predicted temperatures and add it to the prediction (offset-free MPC). See
 | Control the pump speed too | All controllers run it at full speed | Control |
 | Smooth the on/off behaviour at low chiller load | The chiller cannot run below 20 % | Control |
 
-## New features
+## Improve the fault detector
+
+| Idea | Why |
+|---|---|
+| Add sensor bias and drift to the test | Only random noise is tested; real sensors are worse |
+| Let a fault grow over days and estimate when it will reach a limit | This would be failure *prediction*, the full item of the project brief |
+| Let the controller react to an alarm, for example by lowering the allowed server load | Turns detection into an action |
+| Run the detector with the MPC as well | It was tested with the PI controller only |
+
+## Other new features
 
 | Idea | Why |
 |---|---|
 | Make the forecast worth something: larger thermal storage, or grid carbon intensity that changes by the hour | With the present plant, a perfect forecast saves almost nothing over no forecast |
 | Humidity and water use of an evaporative cooling stage | Common in real data centres, relevant for Jakarta |
-| Failure prediction for pump, fan or chiller | Optional item in the project brief |
 | Placement of critical loads | Optional item in the project brief |
 | A small app to choose a scenario and controller and watch the run | Helps the video |
 

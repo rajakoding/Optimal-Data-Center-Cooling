@@ -1,9 +1,5 @@
 # Baseline: Thermostatic Controller
 
-> ⚠️ **Results are being recalculated. Do not quote the numbers below.** They were
-> produced before two changes: the chiller efficiency was corrected (0.30 to 0.52
-> of the Carnot COP) and the MPC gained a correction for model error.
-
 `Simulink/baselineControl.slx`, built by `MATLAB/buildBaselineModel.m`.
 
 ![Baseline model](../Images/baseline_model.png)
@@ -24,8 +20,9 @@ Updated every 60 s from the coolant supply temperature:
 `MATLAB/tuneBaseline.m` runs a coordinate search over all five scenarios.
 Candidates are ranked by time outside limits, then chiller starts above 48 per
 day, then total carbon. Values beyond the edges of the search grid were also
-tried; none did better. The history of 52 candidates is in
-`results/baseline_tuning.csv`.
+tried. Only a fan command of 0.4 used less carbon (1.5 % less), and it was
+rejected because it causes too many chiller starts. The history of 56 candidates
+is in `results/baseline_tuning.csv`.
 
 A coordinate search does not guarantee the global optimum.
 
@@ -35,11 +32,11 @@ A coordinate search does not guarantee the global optimum.
 
 | Scenario | Max server °C | Cooling energy kWh | Partial PUE | Total kg CO₂ | Chiller starts |
 |---|---|---|---|---|---|
-| S1 nominal | 70.2 | 397.5 | 1.141 | 2195 | 41 |
-| S2 peak load | 73.9 | 441.3 | 1.134 | 2545 | 48 |
-| S3 heat wave | 69.8 | 679.3 | 1.240 | 2387 | 43 |
-| S4 load spike | 73.7 | 399.7 | 1.141 | 2206 | 41 |
-| S5 worst case | 73.6 | 724.0 | 1.219 | 2738 | 39 |
+| S1 nominal | 70.2 | 300.0 | 1.106 | 2129 | 41 |
+| S2 peak load | 73.9 | 328.9 | 1.100 | 2468 | 48 |
+| S3 heat wave | 69.8 | 460.8 | 1.163 | 2238 | 43 |
+| S4 load spike | 73.7 | 301.3 | 1.106 | 2139 | 41 |
+| S5 worst case | 73.6 | 487.3 | 1.148 | 2577 | 39 |
 
 No scenario leaves the temperature limits.
 

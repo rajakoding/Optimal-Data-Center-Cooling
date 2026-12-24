@@ -5,7 +5,9 @@ function envelope = performanceEnvelope(controllers)
 %   the number of servers for which no temperature limit is broken. This is done for
 %   peak load in normal weather (S2) and for the worst case (S5). The cooling
 %   equipment and the controller settings are not changed; the MPC is told the
-%   number of servers. The search takes over an hour.
+%   number of servers. The first hour is not counted: the run starts from an
+%   assumed state, and a short overshoot while it settles says nothing about
+%   capacity. The search takes over an hour.
 %
 %   ENVELOPE = PERFORMANCEENVELOPE(CONTROLLERS) runs only the named ones.
 %   Results are saved to docs/results/envelope_<name>.csv.
@@ -56,6 +58,8 @@ end
 function ok = isWithinLimits(name, profile, planned, factor)
 %ISWITHINLIMITS True when no limit is broken at this IT load factor.
 plant = scaleITLoad(plantParameters(), factor);
-[~, metrics] = runController(name, profile, planned, plant, factor);
+results = runController(name, profile, planned, plant, factor);
+settled = results{1}.time_s >= results{1}.time_s(1) + 3600;
+metrics = computeMetrics(results{1}(settled, :), plant);
 ok = metrics.timeOutside_min == 0;
 end

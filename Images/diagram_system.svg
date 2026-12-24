@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Water loop, controller and fault detector</title>
+<defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker><marker id="water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1976d2"/></marker></defs>
+<rect width="1040" height="500" rx="10" fill="#ffffff" stroke="#dadce0"/>
+<rect x="40" y="140" width="130" height="76" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="105.0" y="183.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Pump</text>
+<rect x="240" y="140" width="150" height="76" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="315.0" y="174.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Servers</text>
+<text x="315.0" y="192.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">on cold plates</text>
+<rect x="460" y="140" width="150" height="76" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="535.0" y="174.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Dry cooler</text>
+<text x="535.0" y="192.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">with fan</text>
+<rect x="680" y="140" width="150" height="76" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="755.0" y="183.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Trim chiller</text>
+<rect x="890" y="140" width="110" height="76" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="945.0" y="183.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Buffer tank</text>
+<path d="M170,178 L240,178" fill="none" stroke="#1976d2" stroke-width="3" marker-end="url(#water)"/>
+<path d="M390,178 L460,178" fill="none" stroke="#1976d2" stroke-width="3" marker-end="url(#water)"/>
+<path d="M610,178 L680,178" fill="none" stroke="#1976d2" stroke-width="3" marker-end="url(#water)"/>
+<path d="M830,178 L890,178" fill="none" stroke="#1976d2" stroke-width="3" marker-end="url(#water)"/>
+<path d="M945,216 L945,262 L105,262 L105,216" fill="none" stroke="#1976d2" stroke-width="3" marker-end="url(#water)"/>
+<text x="205" y="168" text-anchor="middle" font-size="12" font-weight="normal" fill="#1976d2">cool</text>
+<text x="425" y="168" text-anchor="middle" font-size="12" font-weight="normal" fill="#1976d2">warm</text>
+<text x="850" y="282" text-anchor="middle" font-size="12" font-weight="normal" fill="#1976d2">water returns to the pump</text>
+<rect x="245" y="24" width="140" height="50" rx="6" fill="#f1f3f4" stroke="#5f6368" stroke-width="2"/>
+<text x="315.0" y="54.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Server load</text>
+<path d="M315,74 L315,140" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<rect x="575" y="24" width="140" height="50" rx="6" fill="#f1f3f4" stroke="#5f6368" stroke-width="2"/>
+<text x="645.0" y="54.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Outdoor air</text>
+<path d="M645,74 L645,106 L535,106 L535,140" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M645,106 L755,106 L755,140" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<circle cx="645" cy="106" r="4" fill="#37474f"/>
+<rect x="460" y="370" width="370" height="70" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<text x="645.0" y="401.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Controller</text>
+<text x="645.0" y="419.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">thermostat, PI or MPC</text>
+<path d="M535,370 L535,216" fill="none" stroke="#37474f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ink)"/>
+<path d="M755,370 L755,216" fill="none" stroke="#37474f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ink)"/>
+<text x="545" y="320" text-anchor="start" font-size="12" font-weight="normal" fill="#202124">fan command</text>
+<text x="765" y="320" text-anchor="start" font-size="12" font-weight="normal" fill="#202124">chiller command</text>
+<path d="M345,216 L345,405 L460,405" fill="none" stroke="#37474f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ink)"/>
+<text x="355" y="320" text-anchor="start" font-size="12" font-weight="normal" fill="#202124">temperatures</text>
+<rect x="60" y="370" width="200" height="70" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="160.0" y="401.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Fault detector</text>
+<text x="160.0" y="419.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">watches each part</text>
+<path d="M160,262 L160,370" fill="none" stroke="#37474f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ink)"/>
+<circle cx="160" cy="262" r="4" fill="#1976d2"/>
+<text x="170" y="320" text-anchor="start" font-size="12" font-weight="normal" fill="#202124">measurements</text>
+<path d="M60,474 L100,474" fill="none" stroke="#1976d2" stroke-width="3"/>
+<text x="110" y="479" text-anchor="start" font-size="12" font-weight="normal" fill="#202124">water</text>
+<path d="M180,474 L220,474" fill="none" stroke="#37474f" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="230" y="479" text-anchor="start" font-size="12" font-weight="normal" fill="#202124">signals</text>
+</svg>

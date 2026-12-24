@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>How data, models, controllers, studies and results connect</title>
+<defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker><marker id="water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1976d2"/></marker></defs>
+<rect width="1040" height="400" rx="10" fill="#ffffff" stroke="#dadce0"/>
+<rect x="270" y="30" width="140" height="60" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<text x="340.0" y="56.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Build scripts</text>
+<text x="340.0" y="74.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">make the models</text>
+<rect x="430" y="30" width="140" height="60" rx="6" fill="#f1f3f4" stroke="#5f6368" stroke-width="2"/>
+<text x="500.0" y="56.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Equipment</text>
+<text x="500.0" y="74.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">plantParameters</text>
+<rect x="620" y="30" width="160" height="60" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="700.0" y="56.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Tests</text>
+<text x="700.0" y="74.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">17 checks</text>
+<rect x="30" y="170" width="180" height="70" rx="6" fill="#f1f3f4" stroke="#5f6368" stroke-width="2"/>
+<text x="120.0" y="201.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Load and weather</text>
+<text x="120.0" y="219.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">data/sample</text>
+<rect x="270" y="170" width="300" height="70" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="420.0" y="201.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Closed loop simulation</text>
+<text x="420.0" y="219.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">controller + plant in Simulink</text>
+<rect x="630" y="170" width="150" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="705.0" y="201.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Metrics</text>
+<text x="705.0" y="219.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">computeMetrics</text>
+<rect x="840" y="170" width="170" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="925.0" y="201.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Results</text>
+<text x="925.0" y="219.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">docs/results</text>
+<rect x="30" y="310" width="180" height="60" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<text x="120.0" y="336.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Tuning and</text>
+<text x="120.0" y="354.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">model fitting</text>
+<rect x="270" y="310" width="190" height="60" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<text x="365.0" y="336.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Controller settings</text>
+<text x="365.0" y="354.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">and MPC model</text>
+<rect x="630" y="310" width="380" height="60" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="820.0" y="336.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#202124">Studies</text>
+<text x="820.0" y="354.0" text-anchor="middle" font-size="14" font-weight="normal" fill="#202124">envelope, sensitivity, fault detection</text>
+<path d="M340,90 L340,170" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M500,90 L500,170" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M700,90 L700,130 L540,130 L540,170" fill="none" stroke="#37474f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ink)"/>
+<path d="M210,205 L270,205" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M570,205 L630,205" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M780,205 L840,205" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M210,340 L270,340" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M365,310 L365,240" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M510,240 L510,340 L630,340" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M925,310 L925,240" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#ink)"/>
+</svg>
