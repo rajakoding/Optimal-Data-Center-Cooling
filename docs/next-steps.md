@@ -12,6 +12,7 @@ yet.
 | Find sources for chiller, dry cooler and pump data | Many sizes are team assumptions, tagged `[A]` in `MATLAB/plantParameters.m` | Data |
 | Use measured load and weather data | All profiles are synthetic | Data |
 | Check the Jakarta dew point and daily temperature swing | They set the lower supply limit and the weather profiles | Data |
+| Test on new days not used during development | The five test days are also the days the controllers were developed on | Control |
 | Read the three remaining references of the project brief | See `literature.md` | Research |
 
 ## Improve the controllers
@@ -30,6 +31,8 @@ yet.
 | Let a fault grow over days and estimate when it will reach a limit | This would be failure *prediction*, the full item of the project brief |
 | Let the controller react to an alarm, for example by lowering the allowed server load | Turns detection into an action |
 | Run the detector with the MPC as well | It was tested with the PI controller only |
+| Check false alarms on more healthy days | Only three healthy runs are checked now |
+| Calibrate on another day in `coolingDemo.m` | The demo calibrates and tests the detector on the same day |
 
 ## Other new features
 
@@ -45,5 +48,6 @@ yet.
 1. Run `runtests('tests')` in the project folder.
 2. Change the code or parameters. Models are built by the `build...Model.m`
    scripts, so edit the script, not the `.slx` file: git cannot merge `.slx`.
-3. Rerun the tests and `run_project` and compare with `results/`.
+3. Rerun the tests and `run_project` and compare with the stored
+   results in `docs/results/`.
 4. Add a row to `genai-log.md` if you used an AI tool.
