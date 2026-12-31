@@ -181,7 +181,7 @@ data.Scope = 'Parameter';
 data.Tunable = false;
 % Sizes cannot be inferred through the prediction model, so state them.
 sizes = {'x', '4'; 'preview', '[mpcSettings.horizon+1 2]'; ...
-    'weights', '[11 1]'; 'parameters', '[11 1]'};
+    'weights', '[12 1]'; 'parameters', '[12 1]'};
 for k = 1:size(sizes, 1)
     data = find(chart, '-isa', 'Stateflow.Data', 'Name', sizes{k, 1});
     data.Props.Array.Size = sizes{k, 2};

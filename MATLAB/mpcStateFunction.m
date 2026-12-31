@@ -6,6 +6,8 @@ function next = mpcStateFunction(x, u, settings)
 %   SETTINGS(7) scales the number of servers, see scaleITLoad.
 %   SETTINGS(8:11) is the estimated model error per period, which is added to
 %   the state. See estimateDisturbance.
+%   SETTINGS(12) is heat capacity added to the supply water, for a buffer tank
+%   larger or smaller than the design.
 
 stepSize = settings(6) / 5;
 par = coolingModelParameters();
@@ -13,6 +15,7 @@ factor = settings(7);
 par.server.count = par.server.count * factor;
 par.server.heatCapacity = par.server.heatCapacity * factor;
 par.serverConductance = par.serverConductance * factor;
+par.supplyCapacity = par.supplyCapacity + settings(12);
 next = x;
 for k = 1:5
     k1 = coolingModel(next, u, par);

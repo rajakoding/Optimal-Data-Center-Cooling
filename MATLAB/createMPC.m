@@ -5,6 +5,7 @@ function [controller, paramsBus, weights] = createMPC(mpcSettings)
 %   that parameter:
 %   [server limit; max supply; min supply; chiller rate weight;
 %    fan rate weight; sample time; IT factor; model error (4 states)]
+%   followed by the extra heat capacity of the supply water.
 %   The model error starts at zero and is estimated while the loop runs, see
 %   estimateDisturbance.
 %
@@ -25,7 +26,8 @@ weights = [
     mpcSettings.fanRateWeight
     mpcSettings.sampleTime
     mpcSettings.itFactor
-    zeros(4, 1)];
+    zeros(4, 1)
+    mpcSettings.extraSupplyCapacity];
 
 % The economic cost does not use outputs, so the default output equals the state.
 previous = warning('off', 'all');

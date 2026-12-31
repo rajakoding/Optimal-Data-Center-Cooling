@@ -12,5 +12,6 @@ mpcSettings.chillerRateWeight = 10;    % kWh per (command change)^2 [A]
 mpcSettings.fanRateWeight = 3;         % kWh per (command change)^2 [A]
 mpcSettings.maxIterations = 30;        % optimiser iterations per update [A]
 mpcSettings.itFactor = 1;              % installed servers / design number
+mpcSettings.extraSupplyCapacity = 0;  % kJ/K, buffer water added to the design [A]
 mpcSettings.disturbanceGain = 0.3;     % model error filter, 0 to 1; 0 is off [A]
 end
