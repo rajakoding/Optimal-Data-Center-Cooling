@@ -407,8 +407,10 @@ and **6 t** compared with PI.
 - 💡 **Most of the gain needs no model.** Plain PI already gives 28 of the 35
   points. Replacing on/off switching is the first thing worth doing.
 - 🔭 **The forecast adds almost nothing** on this plant: no forecast, an imperfect
-  one and a perfect one give the same energy. A likely reason is that the 2 m³
-  tank stores too little cold for pre-cooling to matter; we have not tested this.
+  one and a perfect one give the same energy. We suspected that the 2 m³
+  tank stores too little cold, so we tried 10 m³: over the five days the forecast
+  saved 0.1 % (`tankStudy`, first hour not counted). The small tank does not
+  explain it at this one hour horizon.
 - 🩹 **MPC needs to correct its model.** Without the correction, servers that were
   10 % worse than assumed meant 1072 minutes over the limit on S5. With it: 0.
 - 📉 **Total carbon falls far less than cooling energy**, because the servers
@@ -606,6 +608,7 @@ Optimal-Data-Center-Cooling/
 │   ├── compareControllers.m           all controllers on all days
 │   ├── performanceEnvelope.m          largest IT load within the limits
 │   ├── sensitivityAnalysis.m          wrong equipment assumptions
+│   ├── tankStudy.m                    forecast value with other buffer tanks
 │   │
 │   │   ── Fault detection ──
 │   ├── healthIndicators.m             one indicator per component
